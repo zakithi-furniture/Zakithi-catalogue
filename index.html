@@ -1,9 +1,16 @@
 <!DOCTYPE html>
-<html lang="en-ZA">
+<html lang="en-ZA" class="is-loading">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zakithi – Furniture that Belongs</title>
+<meta name="description" content="Zakithi designs considered contemporary furniture for living and working: a compact wardrobe, shelving and workdesk that fit in your bedroom.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zakithi">
+<meta property="og:title" content="Zakithi – Furniture that Belongs">
+<meta property="og:description" content="A home office that fits in your bedroom, and leaves when you do.">
+<meta property="og:image" content="https://res.cloudinary.com/t7tr3xsd/image/upload/v1796571272/Lifestyle-Bed-01-02.webp">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 /* ===== 1. FONTS (Krona One, Fraunces, Inter – SIL OFL, Latin subset, embedded so they work offline) ===== */
 @font-face{font-family:'Krona One';font-weight:400;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2')}
@@ -43,9 +50,15 @@ nav{display:flex;justify-content:center;gap:clamp(20px,4vw,48px);padding:20px 0}
 nav a{font:500 12px var(--h);color:var(--ink);text-decoration:none;cursor:pointer;padding:6px 0}
 nav a:hover{color:var(--brown)}
 /* ===== 4. LANDING ===== */
-.hero{width:100%;max-width:1920px;margin:0 auto;aspect-ratio:16/9;background:#EAE8E4}.hero img{width:100%;height:100%;object-fit:cover}
+.hero{width:100%;max-width:1920px;margin:0 auto;aspect-ratio:16/9;background:#EAE8E4}.hero img{width:100%;height:100%;object-fit:cover;}
+/* Hero loading state: soft shimmer + small spinner until the photo arrives, then the photo fades in */
+.hero{position:relative;overflow:hidden}.hero img{transition:opacity .7s ease}
+.hero.loading img{opacity:0}
+.hero.loading::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-100%);animation:heroshim 1.6s ease-in-out infinite}
+.hero.loading::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid var(--line);border-top-color:var(--brown);border-radius:50%;animation:herospin .9s linear infinite}
+@keyframes heroshim{to{transform:translateX(100%)}}@keyframes herospin{to{transform:rotate(360deg)}}
 .band{background:var(--brown);color:var(--bg);text-align:center;padding:clamp(32px,5vw,56px) var(--m)}
-.band p{font:300 clamp(22px,1rem + 1.6vw,34px)/1.3 var(--ac);margin:0 auto;max-width:22ch}
+.band p{font:300 clamp(22px,1rem + 1.6vw,34px)/1.3 var(--ac);margin:0 auto;max-width:25ch}
 .sec{padding:var(--sec) 0;text-align:center}.sec>.wrap>p{margin:12px auto 40px;font-size:14px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,28px);text-align:left}
 .card{background:none;border:0;padding:0;cursor:pointer;text-align:left}
@@ -59,7 +72,7 @@ nav a:hover{color:var(--brown)}
 .price{font:400 22px var(--b);margin:8px 0}.dim{font-size:14px;margin:0 0 16px}
 .share{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:16px;margin-top:20px;font-size:13px}
 .share a{color:var(--ink);text-decoration:underline;cursor:pointer}
-.gal{display:grid;gap:24px;justify-items:center}.gal .im{width:min(100%,1080px)}.gal img{width:100%;height:auto}.gal .ph{min-height:260px}
+.gal{display:grid;gap:24px;justify-items:center;max-width:calc(1080px + var(--m)*2)}.gal .im{width:min(100%,1080px)}.gal img{width:100%;height:auto}.gal .ph{min-height:260px}
 .spec{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding-top:var(--sec);padding-bottom:var(--sec)}
 .spec h2{font:300 clamp(24px,1rem + 1.6vw,36px) var(--ac);margin-bottom:24px}
 details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font:400 15px var(--b);list-style:none;display:flex;justify-content:space-between}
@@ -75,6 +88,7 @@ form{padding-bottom:var(--sec)}form h2{margin:32px 0 16px}fieldset{border:0;padd
 .g{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px}.full{grid-column:1/-1}
 label,.lab{display:block;font:500 13px var(--b);margin-bottom:6px}
 input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;min-height:48px;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:2px}
+select{-webkit-appearance:none;appearance:none;padding-right:48px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%232B2420' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 20px center;background-size:12px 8px;cursor:pointer}
 textarea{min-height:110px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--brown);outline:none;box-shadow:0 0 0 1px var(--brown)}
 .bad{border-color:var(--err)!important}.msg{color:var(--err);font-size:13px;min-height:1.2em;margin-top:4px}
 .step{display:inline-flex}.step button{width:44px;height:48px;background:none;border:1px solid var(--line);cursor:pointer;font-size:18px}
@@ -110,11 +124,30 @@ footer{background:var(--brown);color:var(--bg);padding:48px 0 24px;font-size:13p
 /* ===== 8. RESPONSIVE ===== */
 @media(max-width:900px){.spec{grid-template-columns:1fr;gap:32px}}
 @media(max-width:600px){.g{grid-template-columns:1fr}.psum{grid-template-columns:1fr}.psum .im{max-width:240px}nav{gap:18px}.hero{aspect-ratio:4/5}.cards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 calc(var(--m)*-1);padding:0 var(--m) 12px;scroll-padding:0 var(--m);scrollbar-width:thin;scrollbar-color:var(--line) transparent}.card{flex:0 0 74%;scroll-snap-align:start}}
+/* Related products (bottom of each product page) */
+.related{border-top:1px solid var(--line);padding:var(--sec) 0;text-align:center}
+.related h2{margin-bottom:32px}
+.related .cards{grid-template-columns:repeat(auto-fit,minmax(180px,280px));justify-content:center}
+.related .rel-item{text-align:left}
+.related .rel-quote{display:inline-block;margin-top:8px;padding:0;background:none;border:0;border-bottom:1px solid var(--brown);color:var(--brown);font:500 13px var(--b);cursor:pointer}
+@media(max-width:600px){.related .cards{display:grid;grid-template-columns:1fr 1fr;overflow:visible;margin:0;padding:0}.related .card{flex:none}}
 @media(max-width:600px){#lb .p,#lb .n{display:none!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+/* Page loader: shown from the first paint until the first photo and the fonts are ready */
+html.is-loading{overflow:hidden}
+#pageload{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .55s ease,visibility .55s}
+#pageload.out{opacity:0;visibility:hidden;pointer-events:none}
+#pageload b{display:block;font:400 clamp(26px,5vw,36px) var(--h);letter-spacing:.04em;animation:plfade .9s ease both}
+#pageload span{display:block;font:500 12px var(--h);margin-top:4px;color:#6b635d;animation:plfade .9s .15s ease both}
+#pageload i{display:block;position:relative;width:132px;height:2px;margin-top:28px;background:var(--line);overflow:hidden;animation:plfade .9s .3s ease both}
+#pageload i::after{content:"";position:absolute;top:0;bottom:0;left:0;width:42%;background:var(--brown);animation:plbar 1.25s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes plbar{0%{transform:translateX(-100%)}100%{transform:translateX(240%)}}
+@keyframes plfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
+<noscript><style>#pageload{display:none}html.is-loading{overflow:auto}</style></noscript>
 </head>
 <body>
+<div id="pageload" role="status" aria-live="polite" aria-label="Loading Zakithi"><b>Zakithi</b><span>Furniture that Belongs</span><i></i></div>
 <noscript><p style="padding:32px;font-family:Arial,sans-serif;max-width:480px;margin:auto">This catalogue needs JavaScript to display. Please open the file in Chrome or Safari (not in the WhatsApp or email preview).</p></noscript>
 <div id="app"></div>
 <div class="inapp" id="inapp" hidden role="dialog" aria-labelledby="inapp-t"><b id="inapp-t">Open in Chrome or Safari</b><p id="inapp-p"></p><div class="row" id="inapp-b"></div></div>
@@ -129,14 +162,28 @@ const CONFIG = {
   // Paste the Google Apps Script Web App URL (ends in /exec). Until then, submissions will show an error – never a fake success.
   ENDPOINT: "https://script.google.com/macros/s/AKfycbwl8ll1iQ25J_2T0lvkNee8u7TDKxArWCqoDFyhJVNGyoelvrl-FGFD5RNbiWuPkX2c/exec",
   PHONE: "+27 79 058 8028", EMAIL: "design@overarch.co.za",
-  // Footer social links. Replace each url with your real page. To add one: add a line here and a matching SVG in ICONS (section 10).
+  // The public address of this site (used for the WhatsApp / email share links while you are testing on your own computer).
+  // Once the site is live anywhere else, share links use the address it is actually running on. Update this if your address changes.
+  SITE_URL: "https://zakithi-furniture.github.io/Zakithi-catalogue/",
+  // Footer social links. "#/" = the home page (placeholder). When you have a real page, replace it with the full address,
+  // e.g. "https://www.instagram.com/yourpage". To add one: add a line here and a matching SVG in ICONS (section 10).
   SOCIAL: [
-    {name:"Instagram", url:"https://www.instagram.com/", icon:"instagram"},
-    {name:"Facebook",  url:"https://www.facebook.com/",  icon:"facebook"}
+    {name:"Instagram", url:"#/", icon:"instagram"},
+    {name:"Facebook",  url:"#/", icon:"facebook"}
   ],
   BUYING_FOR: ["Home", "Business", "Other"],
   TIMEOUT_MS: 25000
 };
+
+/* Footer social icons. A full address (https://...) opens in a new tab; "#/" goes to the home page. */
+function socialLinks(){
+  return CONFIG.SOCIAL.map(s => {
+    const icon = ICONS[s.icon] || esc(s.name), label = `aria-label="Zakithi on ${esc(s.name)}" title="${esc(s.name)}"`;
+    return /^https?:/i.test(s.url)
+      ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" ${label}>${icon}</a>`
+      : `<a href="#/" onclick="go('landing');return false" ${label}>${icon}</a>`;
+  }).join("");
+}
 
 /* =====================================================================
    10. IMAGES + PRODUCT DATA  (add / edit products ONLY in this block)
@@ -144,7 +191,8 @@ const CONFIG = {
    - id          unique, no spaces          - name / code    shown on page, form, email and sheet
    - price       retail price in rand (number) – leave null to show "Price on request"
    - dims        {w,d,h} in mm              - intro / description  text (description: one string per paragraph)
-   - images.main main image; images.gallery = more views (each: {src, alt, fit:"cover"|"contain"})
+   - images      use pics(IMAGES.yourlist, "Alt text"): first image in the list = main, the rest = gallery.
+                 (Manual form still works: {main:{src,alt}, gallery:[{src, alt, fit:"cover"|"contain"}]})
    - diagram     dimensions drawing shown beside the specification (optional)
    - materials, finishes   lists            - specs  accordion rows: {title, text, swatch(optional image URL)}
    - notes       extra text                 - options  form choices shown for this product:
@@ -158,17 +206,42 @@ const IMAGES = {
   wood: "https://res.cloudinary.com/t7tr3xsd/image/upload/v1796571272/Wood-01.webp",
   steel: "https://res.cloudinary.com/t7tr3xsd/image/upload/v1796571271/Steel-Black-01.webp",
   wardrobeDiagram: "https://res.cloudinary.com/t7tr3xsd/image/upload/v1796571269/WD-Iso-01.webp",
-                                                                                  // 3 lifestyle renders (portrait)
-  wardrobe: "https://res.cloudinary.com/t7tr3xsd/image/upload/v1796571271/WD-02.webp",
-  wardrobe2: "https://res.cloudinary.com/t7tr3xsd/image/upload/v1796571270/WD-01.webp"               // 2048x2048
+  shelvingDiagram: "https://res.cloudinary.com/t7tr3xsd/image/upload/v1796632687/SH-Iso-01.webp",
+  deskDiagram: "https://res.cloudinary.com/t7tr3xsd/image/upload/v1796571270/DK-Iso-01.webp",
+
+  // PRODUCT PHOTOS – one list per product. FIRST image = main image, the rest = gallery.
+  // Add a new photo by adding a line. Empty "" entries are skipped.
+  wardrobes: [
+    "https://res.cloudinary.com/t7tr3xsd/image/upload/v1796571271/WD-02.webp",
+    "https://res.cloudinary.com/t7tr3xsd/image/upload/v1796571270/WD-01.webp",   // 2048x2048
+    "https://res.cloudinary.com/t7tr3xsd/image/upload/v1796632292/WD-03.webp"
+  ],
+  shelving: [
+    "https://res.cloudinary.com/t7tr3xsd/image/upload/v1796571270/SH-02.webp",
+    "https://res.cloudinary.com/t7tr3xsd/image/upload/v1796571269/SH-01.webp",
+    "https://res.cloudinary.com/t7tr3xsd/image/upload/v1796571270/SH-03.webp"
+  ],
+  desk: [
+    "https://res.cloudinary.com/t7tr3xsd/image/upload/v1796571272/DK-02.webp",
+    "https://res.cloudinary.com/t7tr3xsd/image/upload/v1796571272/DK-01.webp",
+    "https://res.cloudinary.com/t7tr3xsd/image/upload/v1796571271/DK-03.webp",
+    "https://res.cloudinary.com/t7tr3xsd/image/upload/v1796571271/DK-04.webp"
+  ]
 };
+/* pics(list, alt) turns a photo list into the {main, gallery} shape a product needs.
+   First image = main, the rest = gallery. Alt text for gallery views is numbered automatically. */
+function pics(list, alt){
+  const l = (list || []).filter(Boolean);
+  return { main:{src:l[0] || "", alt:alt},
+           gallery:l.slice(1).map((src,i)=>({src:src, alt:alt+", view "+(i+2)})) };
+}
 /* ICONS – to use your own, replace the SVG markup between the backticks (keep the backticks).
-   Add your own SVG for any icon here (whatsapp, email, instagram, facebook). Tip: in your SVG file, set stroke/fill to "currentColor" so the icon follows the text colour. */
+   Add your own SVG for any icon here (whatsapp, email, instagram, facebook). Tip: in your SVG file, set stroke/fill to "currentColor" so the icon follows the text colour (these already do). */
 const ICONS = {
-  instagram: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>`,
-  facebook: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.5-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4C16.3 4.3 15.4 4.2 14.400 4.200 12.200 4.200 10.700 5.500 10.700 8v2.500H8.200v3h2.500V21z"/></svg>`,
-  whatsapp: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1.2-1.6-2.3-1.2-.9.8a4.5 4.5 0 0 1-2-2l.8-.9L11 7.3z"/></svg>`,
-  email: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5l8.5 7 8.5-7"/></svg>`
+  instagram: `<svg viewBox="0 0 24 24" fill="none"><path d="M7.465 1.066C8.638 1.012 9.012 1 12 1C14.988 1 15.362 1.013 16.534 1.066C17.706 1.119 18.506 1.306 19.206 1.577C19.939 1.854 20.604 2.287 21.154 2.847C21.714 3.396 22.146 4.06 22.422 4.794C22.694 5.494 22.88 6.294 22.934 7.464C22.988 8.639 23 9.013 23 12C23 14.987 22.987 15.362 22.934 16.535C22.881 17.705 22.694 18.505 22.422 19.205C22.1459 19.939 21.7132 20.6041 21.154 21.154C20.604 21.714 19.939 22.146 19.206 22.422C18.506 22.694 17.706 22.88 16.536 22.934C15.362 22.988 14.988 23 12 23C9.012 23 8.638 22.987 7.465 22.934C6.295 22.881 5.495 22.694 4.795 22.422C4.06096 22.1459 3.39588 21.7132 2.846 21.154C2.28658 20.6045 1.85354 19.9398 1.577 19.206C1.306 18.506 1.12 17.706 1.066 16.536C1.012 15.361 1 14.987 1 12C1 9.013 1.013 8.638 1.066 7.466C1.119 6.294 1.306 5.494 1.577 4.794C1.85384 4.06014 2.28722 3.3954 2.847 2.846C3.3962 2.2867 4.06059 1.85367 4.794 1.577C5.494 1.306 6.295 1.12 7.465 1.066ZM16.444 3.046C15.284 2.993 14.936 2.982 11.999 2.982C9.062 2.982 8.714 2.993 7.554 3.046C6.481 3.095 5.899 3.274 5.511 3.425C4.998 3.625 4.631 3.862 4.246 4.247C3.88073 4.60179 3.59981 5.0341 3.424 5.512C3.273 5.9 3.094 6.482 3.045 7.555C2.992 8.715 2.981 9.063 2.981 12C2.981 14.937 2.992 15.285 3.045 16.445C3.094 17.518 3.273 18.1 3.424 18.488C3.6 18.965 3.881 19.398 4.246 19.753C4.601 20.118 5.034 20.399 5.511 20.575C5.899 20.726 6.481 20.905 7.554 20.954C8.714 21.007 9.061 21.018 11.999 21.018C14.937 21.018 15.284 21.007 16.444 20.954C17.517 20.905 18.099 20.726 18.487 20.575C19 20.375 19.367 20.138 19.752 19.753C20.117 19.398 20.398 18.965 20.574 18.488C20.725 18.1 20.904 17.518 20.953 16.445C21.006 15.285 21.017 14.937 21.017 12C21.017 9.063 21.006 8.715 20.953 7.555C20.904 6.482 20.725 5.9 20.574 5.512C20.374 4.999 20.137 4.632 19.752 4.247C19.3972 3.88173 18.9649 3.60081 18.487 3.425C18.099 3.274 17.517 3.095 16.444 3.046ZM10.594 15.391C11.3787 15.7176 12.2524 15.7617 13.0659 15.5157C13.8795 15.2697 14.5824 14.7489 15.0546 14.0422C15.5268 13.3356 15.7391 12.4869 15.655 11.6411C15.571 10.7953 15.196 10.005 14.594 9.405C14.2102 9.02148 13.7462 8.72781 13.2353 8.54515C12.7245 8.36248 12.1794 8.29536 11.6395 8.34862C11.0996 8.40187 10.5782 8.57418 10.1128 8.85313C9.64746 9.13208 9.24974 9.51074 8.9483 9.96185C8.64686 10.413 8.44919 10.9253 8.36952 11.462C8.28984 11.9986 8.33015 12.5463 8.48754 13.0655C8.64493 13.5847 8.91548 14.0626 9.27972 14.4647C9.64396 14.8668 10.0928 15.1832 10.594 15.391ZM8.002 8.002C8.52702 7.47697 9.15032 7.0605 9.8363 6.77636C10.5223 6.49222 11.2575 6.34597 12 6.34597C12.7425 6.34597 13.4777 6.49222 14.1637 6.77636C14.8497 7.0605 15.473 7.47697 15.998 8.002C16.523 8.52702 16.9395 9.15032 17.2236 9.8363C17.5078 10.5223 17.654 11.2575 17.654 12C17.654 12.7425 17.5078 13.4777 17.2236 14.1637C16.9395 14.8497 16.523 15.473 15.998 15.998C14.9377 17.0583 13.4995 17.654 12 17.654C10.5005 17.654 9.06234 17.0583 8.002 15.998C6.94166 14.9377 6.34597 13.4995 6.34597 12C6.34597 10.5005 6.94166 9.06234 8.002 8.002ZM18.908 7.188C19.0381 7.06527 19.1423 6.91768 19.2143 6.75397C19.2863 6.59027 19.3248 6.41377 19.3274 6.23493C19.33 6.05609 19.2967 5.87855 19.2295 5.71281C19.1622 5.54707 19.0624 5.39651 18.936 5.27004C18.8095 5.14357 18.6589 5.04376 18.4932 4.97652C18.3275 4.90928 18.1499 4.87598 17.9711 4.87858C17.7922 4.88119 17.6157 4.91965 17.452 4.9917C17.2883 5.06374 17.1407 5.1679 17.018 5.298C16.7793 5.55103 16.6486 5.88712 16.6537 6.23493C16.6588 6.58274 16.7992 6.91488 17.0452 7.16084C17.2911 7.40681 17.6233 7.54723 17.9711 7.5523C18.3189 7.55737 18.655 7.42669 18.908 7.188Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>`,
+  facebook: `<svg viewBox="0 0 13 27" fill="none"><path d="M3.31831 27V14.3308H0V9.7693H3.31831V5.87318C3.31831 2.81156 5.27844 0 9.79501 0C11.6237 0 12.9759 0.176985 12.9759 0.176985L12.8694 4.43667C12.8694 4.43667 11.4903 4.42311 9.98543 4.42311C8.35669 4.42311 8.09574 5.18087 8.09574 6.43856V9.7693H12.9988L12.7855 14.3308H8.09574V27H3.31831Z" fill="currentColor"/></svg>`,
+  whatsapp: `<svg viewBox="0 0 24 24" fill="none"><path d="M17.415 14.382C17.117 14.233 15.656 13.515 15.384 13.415C15.112 13.315 14.914 13.267 14.715 13.565C14.517 13.862 13.948 14.531 13.775 14.729C13.601 14.928 13.428 14.952 13.131 14.804C12.834 14.654 11.876 14.341 10.741 13.329C9.858 12.541 9.261 11.568 9.088 11.27C8.915 10.973 9.069 10.812 9.218 10.664C9.352 10.531 9.515 10.317 9.664 10.144C9.813 9.97103 9.862 9.84603 9.961 9.64703C10.061 9.44903 10.011 9.27603 9.936 9.12703C9.862 8.97803 9.268 7.51503 9.02 6.92003C8.779 6.34103 8.534 6.42003 8.352 6.41003C8.178 6.40203 7.98 6.40003 7.782 6.40003C7.584 6.40003 7.262 6.47403 6.99 6.77203C6.717 7.06903 5.95 7.78803 5.95 9.25103C5.95 10.713 7.014 12.126 7.163 12.325C7.312 12.524 9.258 15.525 12.239 16.812C12.949 17.118 13.502 17.301 13.933 17.437C14.645 17.664 15.293 17.632 15.805 17.555C16.375 17.47 17.563 16.836 17.811 16.142C18.059 15.448 18.058 14.853 17.984 14.729C17.91 14.605 17.712 14.531 17.414 14.382M11.992 21.785H11.988C10.2174 21.7854 8.47937 21.3094 6.956 20.407L6.596 20.193L2.854 21.175L3.853 17.527L3.618 17.153C2.62809 15.5774 2.10424 13.7538 2.107 11.893C2.109 6.44303 6.543 2.00903 11.996 2.00903C13.2948 2.00509 14.5814 2.25934 15.781 2.75702C16.9807 3.2547 18.0694 3.98587 18.984 4.90803C19.9045 5.82433 20.6341 6.91412 21.1305 8.11431C21.6269 9.3145 21.8803 10.6012 21.876 11.9C21.874 17.35 17.44 21.785 11.992 21.785ZM20.404 3.48803C19.3021 2.3793 17.9913 1.50013 16.5474 0.901413C15.1035 0.302696 13.5551 -0.0036753 11.992 3.32698e-05C5.438 3.32698e-05 0.102 5.33503 0.1 11.892C0.096774 13.9788 0.644198 16.0295 1.687 17.837L0 24L6.304 22.346C8.04817 23.2954 10.0022 23.7932 11.988 23.794H11.993C18.547 23.794 23.883 18.459 23.885 11.901C23.8899 10.3383 23.5848 8.79011 22.9875 7.34603C22.3902 5.90196 21.5124 4.59067 20.405 3.48803" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>`,
+  email: `<svg viewBox="0 0 30 30" fill="none"><path d="M26.25 5.625H3.75C3.25272 5.625 2.77581 5.82254 2.42417 6.17417C2.07254 6.52581 1.875 7.00272 1.875 7.5V22.5C1.875 22.9973 2.07254 23.4742 2.42417 23.8258C2.77581 24.1775 3.25272 24.375 3.75 24.375H26.25C26.7473 24.375 27.2242 24.1775 27.5758 23.8258C27.9275 23.4742 28.125 22.9973 28.125 22.5V7.5C28.125 7.00272 27.9275 6.52581 27.5758 6.17417C27.2242 5.82254 26.7473 5.625 26.25 5.625ZM24.1875 7.5L15 13.8562L5.8125 7.5H24.1875ZM3.75 22.5V8.35312L14.4656 15.7687C14.6226 15.8776 14.809 15.936 15 15.936C15.191 15.936 15.3774 15.8776 15.5344 15.7687L26.25 8.35312V22.5H3.75Z" fill="currentColor"/></svg>`
 };
 /* =====================================================================
    PRODUCT TEMPLATE – COPY ME TO ADD A NEW PRODUCT
@@ -183,12 +256,8 @@ const ICONS = {
     dims:{w:0, d:0, h:0},                 // width, depth, height in millimetres
     intro:"One-line introduction.",
     description:["First paragraph.", "Second paragraph (optional)."],
-    images:{
-      main:{src:"PASTE_CLOUDINARY_URL", alt:"Describe the main image"},
-      gallery:[                           // extra views – add or remove lines (use [] for none)
-        {src:"PASTE_CLOUDINARY_URL", alt:"Describe this view"}
-      ]
-    },
+    images:pics(IMAGES.newproduct, "Describe the product"),   // 1) add  newproduct:[url1, url2, url3]  to IMAGES above
+                                          // 2) first URL = main image, the rest = gallery (one URL is fine)
     diagram:"",                           // optional: dimensions drawing URL (shown beside the specification)
     materials:["Material 1", "Material 2"],
     finishes:["Finish 1", "Finish 2"],
@@ -203,28 +272,32 @@ const ICONS = {
   },
    ===================================================================== */
 const PRODUCTS = [
-  { id:"wardrobe", name:"Wardrobe", code:"WD-01-Oak-Veneer", price:3186,
+  { id:"wardrobe", name:"Wardrobe", code:"WD-01", price:2782,
     dims:{w:500,d:450,h:1800},
     intro:"A compact, freestanding mobile wardrobe.",
     description:["Streamline your workspace or bedroom storage with this compact, freestanding mobile wardrobe. Designed with a warm natural wood-grain finish and sleek matte black accents, it offers an all-in-one organizational solution without taking up excess floor space."],
-    images:{ main:{src:IMAGES.wardrobe, alt:"Zakithi wardrobe in almond oak"}, gallery:[{src:IMAGES.wardrobe2, alt:"Zakithi wardrobe, additional view"}] },
-    materials:["Oak veneer panels","Steel frame"], finishes:["Almond Oak","Matte black"],
-    specs:[{title:"Panel colour", text:"Almond Oak", swatch:IMAGES.wood},{title:"Steel frame", text:"Matte black powder-coated steel.", swatch:IMAGES.steel}],
+    images:pics(IMAGES.wardrobes, "Zakithi wardrobe in almond oak"),
+    // materials:["Oak veneer panels","Steel frame"], finishes:["Almond Oak","Matte black"],
+    specs:[{title:"Panel colour", text:"Almond Oak", swatch:IMAGES.wood}],
     diagram:IMAGES.wardrobeDiagram, notes:"", options:[{label:"Size", type:"select", values:["500 mm"]},{label:"Door opening", type:"radio", values:["Right","Left"]}] },
-  { id:"shelving", name:"Shelving", code:"SH-01", price:null,
+
+  { id:"shelving", name:"Shelving", code:"SH-01", price:3533,
     dims:{w:900,d:450,h:1500}, intro:"Open shelving with a closed cabinet.",
-    description:["Placeholder description for the shelving unit."],
-    images:{ main:{src:"", alt:"Zakithi shelving unit"}, gallery:[] },
-    materials:["Oak veneer panels","Steel frame"], finishes:["Almond Oak","Matte black"],
-    specs:[{title:"Panel colour", text:"Almond Oak"}], notes:"",
+    description:["A practical combination of enclosed storage and open display space. Its warm wood finish and clean black steel frame create a simple, contemporary piece that makes everyday organisation feel effortless.."],
+    images:pics(IMAGES.shelving, "Zakithi shelving unit"),
+    diagram:IMAGES.shelvingDiagram,
+    // materials:["Oak veneer panels","Steel frame"], finishes:["Almond Oak","Matte black"],
+    specs:[{title:"Panel colour", swatch:IMAGES.wood, text:"Almond Oak"},{title:"Steel frame", text:"Matte black powder-coated steel.", swatch:IMAGES.steel}], notes:"",
     options:[{label:"Size", type:"select", values:["900 mm"]}] },
-  { id:"desk", name:"Workdesk", code:"DK-01", price:null,
+    
+  { id:"desk", name:"Workdesk", code:"DK-01", price:2356,
     dims:{w:1600,d:900,h:750}, intro:"A workdesk with a built-in drawer pedestal.",
-    description:["Placeholder description for the workdesk."],
-    images:{ main:{src:"", alt:"Zakithi workdesk"}, gallery:[] },
-    materials:["Oak veneer top","Steel frame"], finishes:["Almond Oak","Matte black"],
-    specs:[{title:"Panel colour", text:"Almond Oak"}], notes:"",
-    options:[{label:"Size", type:"select", values:["1600 × 900 mm"]}] }
+    description:["A functional workspace with a generous work surface and integrated drawer storage. Combining warm wood finishes with a sleek black steel frame, it brings simplicity and practicality to working from home."],
+    images:pics(IMAGES.desk, "Zakithi workdesk"),
+    diagram:IMAGES.deskDiagram,
+    // materials:["Oak veneer top","Steel frame"], finishes:["Almond Oak","Matte black"],
+    specs:[{title:"Panel colour", swatch:IMAGES.wood, text:"Almond Oak"}, {title:"Steel frame", text:"Matte black powder-coated steel.", swatch:IMAGES.steel}], notes:"",
+    options:[{label:"Size", type:"select", values:["1600 × 900 mm", "1200 x 900 mm"]}] }
 ];
 
 /* =====================================================================
@@ -248,25 +321,71 @@ ${banner?`<div class="ann" id="ann"><button class="lnk" onclick="go('landing','c
 ${body}
 <footer><div class="wrap"><div class="fc"><div><h3>Collection</h3>${PRODUCTS.map(p=>`<div><a style="color:inherit;cursor:pointer" onclick="go('product','${p.id}')">${esc(p.name)}</a></div>`).join("")}</div>
 <div><h3>Commercial</h3><div>Restaurants</div><div>Offices</div></div></div>
-<div class="fg"><b>Get in touch</b>${esc(CONFIG.PHONE)}<br>${esc(CONFIG.EMAIL)}<div class="soc">${CONFIG.SOCIAL.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="Zakithi on ${esc(s.name)}" title="${esc(s.name)}">${ICONS[s.icon]||esc(s.name)}</a>`).join("")}</div></div>
+<div class="fg"><b>Get in touch</b>${esc(CONFIG.PHONE)}<br>${esc(CONFIG.EMAIL)}<div class="soc">${socialLinks()}</div></div>
 <div class="fb"><div><b>Zakithi</b><span class="t">Furniture that Belongs</span></div><div class="l"><span>Privacy Policy</span><span>General Notice</span><span>Terms &amp; Conditions</span></div></div>
 <div class="cr">Website designed by Overarch</div></div></footer>`;
 
 let current = {product: PRODUCTS[0].id}, annHidden = false, draft = null;
-function go(view, arg){
+/* =====================================================================
+   ROUTING – every page has its own link, so the Back button, refresh and sharing all work.
+     #/                 landing page            #/collection        landing page, scrolled to the collection
+     #/product/<id>     a product page          #/quote/<id>        the quote form for that product
+   <id> is the product's "id" in PRODUCTS. The confirmation page has no link of its own.
+   ===================================================================== */
+const SITE = "Zakithi";
+let routeFresh = false, curHash = "#/", scrollMem = {};
+if("scrollRestoration" in history) history.scrollRestoration = "manual";
+const hashFor = (view, arg) => view === "product" ? "#/product/" + arg : view === "quote" ? "#/quote/" + arg : arg ? "#/" + arg : "#/";
+const normHash = h => (!h || h === "#" || h === "#/") ? "#/" : h;
+
+/* Draws a page. Use go() to move between pages (it keeps the address bar in step). */
+function show(view, arg, fresh){
   if(view === "product" && arg) current.product = arg;
   if(view === "quote" && arg) current.product = arg;
   const fn = {landing:renderLanding, product:renderProduct, quote:renderQuote, sent:renderSent}[view];
   $("#app").innerHTML = layout(fn(arg), view === "landing");
-  if(view==="landing" && arg) { const el = document.getElementById(arg); el && el.scrollIntoView(); } else window.scrollTo(0,0);
-  if(view==="quote") bindForm();
+  const name = byId(current.product).name;
+  document.title = view === "product" ? name + " \u2013 " + SITE
+                 : view === "quote"   ? "Request a quote: " + name + " \u2013 " + SITE
+                 : view === "sent"    ? "Thank you \u2013 " + SITE
+                 : SITE + " \u2013 Furniture that Belongs";
+  const hero = $(".hero.loading");                                  // hero photo: show the loader until it arrives
+  if(hero){
+    const im = hero.querySelector("img"), done = () => { hero.classList.remove("loading"); hero.removeAttribute("aria-busy"); };
+    if(!im || (im.complete && im.naturalWidth)) done();
+    else { im.addEventListener("load", done, {once:true}); im.addEventListener("error", done, {once:true}); }
+  }
+  if(view === "landing" && arg){ const el = document.getElementById(arg); el && el.scrollIntoView(); }
+  else if(!fresh && scrollMem[normHash(location.hash)] != null) window.scrollTo(0, scrollMem[normHash(location.hash)]);   // Back / Forward: return to where they were
+  else window.scrollTo(0, 0);
+  if(view === "quote") bindForm();
 }
+function go(view, arg, replace){
+  if(view === "product" && arg) current.product = arg;
+  if(view === "quote" && arg) current.product = arg;
+  if(view === "sent") return show(view, arg, true);              // confirmation: no link of its own
+  const h = hashFor(view, arg);
+  if(normHash(location.hash) === h) return show(view, arg, true); // already at this address: just redraw
+  routeFresh = true;
+  if(replace) location.replace(h); else location.hash = h;
+}
+function route(){
+  const prev = curHash; scrollMem[prev] = window.scrollY;
+  const h = normHash(location.hash), m = h.match(/^#\/(product|quote)\/([^\/]+)$/);
+  curHash = h;
+  const fresh = routeFresh; routeFresh = false;
+  if(m && PRODUCTS.some(p => p.id === decodeURIComponent(m[2]))) return show(m[1], decodeURIComponent(m[2]), fresh);
+  if(h === "#/collection") return show("landing", "collection", fresh);
+  if(h !== "#/") { history.replaceState(null, "", location.pathname + location.search + "#/"); curHash = "#/"; }   // unknown address: tidy up and show the landing page
+  show("landing", null, fresh);
+}
+addEventListener("hashchange", route);
 
 /* =====================================================================
    12. LANDING PAGE
    ===================================================================== */
 function renderLanding(){
-  return `<main><div class="hero">${img(IMAGES.hero,"Bedroom with a Zakithi wardrobe, shelving and workdesk",true,false)}</div>
+  return `<main><div class="hero loading" role="img" aria-label="Bedroom with a Zakithi wardrobe, shelving and workdesk" aria-busy="true">${img(IMAGES.hero,"Bedroom with a Zakithi wardrobe, shelving and workdesk",true,false)}</div>
 <div class="band"><p>Considered contemporary furniture for living and working.</p></div>
 <section class="sec" id="collection"><div class="wrap"><h2>Our collection</h2><p>A home office that fits in your bedroom, and leaves when you do.</p>
 <div class="cards">${PRODUCTS.map(p=>`<button class="card" onclick="go('product','${p.id}')"><div class="im">${img(p.images.main.src,p.images.main.alt,false)}</div><b>${esc(p.name)}</b><span>${dimTxt(p.dims)}</span></button>`).join("")}</div></div></section>
@@ -291,12 +410,25 @@ ${list(p.materials)?`<details><summary>Materials</summary><p style="margin-top:1
 ${list(p.finishes)?`<details><summary>Finishes</summary><p style="margin-top:12px">${esc(list(p.finishes))}</p></details>`:""}
 ${p.notes?`<details><summary>Additional notes</summary><p style="margin-top:12px">${esc(p.notes)}</p></details>`:""}</div>
 <div class="diag">${p.diagram?img(p.diagram,p.name+" dimensions drawing",false):""}</div></div>
-<div class="cta"><button class="btn" onclick="go('quote','${p.id}')">Get a quote</button></div></main>`;
+<div class="cta"><button class="btn" onclick="go('quote','${p.id}')">Get a quote</button></div>
+${relatedHtml(p)}</main>`;
+}
+/* Other items in the collection, shown at the bottom of a product page. Updates automatically as PRODUCTS grows. */
+function relatedHtml(p){
+  const others = PRODUCTS.filter(x => x.id !== p.id);
+  if(!others.length) return "";
+  return `<section class="related"><div class="wrap"><h2>Also in the collection</h2>
+<div class="cards">${others.map(x=>`<div class="rel-item"><button class="card" onclick="go('product','${x.id}')"><div class="im">${img(x.images.main.src,x.images.main.alt,false)}</div><b>${esc(x.name)}</b><span>${dimTxt(x.dims)}</span></button>
+<button class="rel-quote" onclick="go('quote','${x.id}')">Get a quote</button></div>`).join("")}</div></div></section>`;
 }
 function shareLinks(){
-  const p = byId(current.product), q = encodeURIComponent("Zakithi – " + p.name + " (" + p.code + "). Furniture that Belongs.");
-  return `<a href="https://wa.me/?text=${q}" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" title="Share on WhatsApp">${ICONS.whatsapp}</a>
-<a href="mailto:?subject=${q}&body=${q}" target="_blank" rel="noopener noreferrer" aria-label="Share by email" title="Share by email">${ICONS.email}</a>`;
+  const p = byId(current.product), q = encodeURIComponent("Zakithi \u2013 " + p.name + " (" + p.code + "). Furniture that Belongs.");
+  // A link like 127.0.0.1 only exists on your own computer, so while testing locally we share the public address instead.
+  const local = /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname) || location.protocol === "file:";
+  const base = (local && CONFIG.SITE_URL) ? CONFIG.SITE_URL : location.href.split("#")[0];
+  const u = encodeURIComponent(base + hashFor("product", p.id));   // this product's own link
+  return `<a href="https://wa.me/?text=${q}%0A${u}" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" title="Share on WhatsApp">${ICONS.whatsapp}</a>
+<a href="mailto:?subject=${q}&body=${q}%0A%0A${u}" target="_blank" rel="noopener noreferrer" aria-label="Share by email" title="Share by email">${ICONS.email}</a>`;
 }
 
 /* =====================================================================
@@ -329,7 +461,7 @@ function renderQuote(){
 }
 function bindForm(){
   const f = $("#qf");
-  $("#prod").onchange = e => { draft = collect(f); current.product = e.target.value; go("quote"); };
+  $("#prod").onchange = e => { draft = collect(f); current.product = e.target.value; go("quote", e.target.value, true); };
   f.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { const q = $("#quantity"); q.value = Math.min(1000, Math.max(1, (parseInt(q.value)||1) + +b.dataset.q)); });
   f.onsubmit = submitForm;
 }
@@ -411,22 +543,65 @@ function renderSent(ref){
    18. FULL-IMAGE VIEWER  (click any photo)
    ===================================================================== */
 let lbList = [], lbI = 0;
-function lbShow(i){ lbI = (i + lbList.length) % lbList.length; const im = $("#lb img"); im.classList.add("fit"); im.title = "Click to view actual pixels / fit to screen"; im.src = lbList[lbI].dataset.full; $("#lb img").alt = lbList[lbI].alt; $("#lb").classList.add("on"); $("#lb .p").style.display = $("#lb .n").style.display = lbList.length > 1 ? "" : "none"; }
+/* dir: +1 = next, -1 = previous, omitted = just open (no animation). The old photo eases out, the new one eases in. */
+let lbBusy = 0;
+function lbShow(i, dir){
+  const l = $("#lb"), im = $("#lb img"), n = lbList.length;
+  lbI = (i + n) % n;
+  const src = lbList[lbI].dataset.full, alt = lbList[lbI].alt;
+  const swap = () => {
+    im.classList.add("fit"); im.title = "Click to view actual pixels / fit to screen";
+    im.style.transition = im.style.transform = im.style.opacity = "";
+    im.src = src; im.alt = alt; l.classList.add("on");
+    $("#lb .p").style.display = $("#lb .n").style.display = n > 1 ? "" : "none";
+  };
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!dir || calm || !im.animate || !l.classList.contains("on")) { swap(); return; }
+  const token = ++lbBusy, d = dir > 0 ? 1 : -1, SHIFT = 36;
+  im.getAnimations().forEach(x => x.cancel());
+  const pre = new Image(); pre.src = src;                          // load the next photo while the old one fades
+  const out = im.animate([{ opacity: 0, transform: `translateX(${-d * SHIFT}px)` }], { duration: 150, easing: "ease-in", fill: "forwards" });
+  const ready = pre.decode ? pre.decode().catch(() => {}) : Promise.resolve();
+  Promise.all([out.finished.catch(() => {}), Promise.race([ready, new Promise(r => setTimeout(r, 600))])]).then(() => {
+    if(token !== lbBusy) return;
+    swap(); out.cancel();
+    im.animate([{ opacity: 0, transform: `translateX(${d * SHIFT}px)` }, { opacity: 1, transform: "translateX(0)" }], { duration: 260, easing: "cubic-bezier(.2,.7,.2,1)" });
+  });
+}
 document.addEventListener("click", e => { const t = e.target.closest("[data-full]"); if(t && !e.target.closest("#lb")){ lbList = [...document.querySelectorAll("#app [data-full]")]; lbShow(lbList.indexOf(t)); } });
 $("#lb .x").onclick = () => $("#lb").classList.remove("on");
-$("#lb .p").onclick = e => { e.stopPropagation(); lbShow(lbI-1); }; $("#lb .n").onclick = e => { e.stopPropagation(); lbShow(lbI+1); };
+$("#lb .p").onclick = e => { e.stopPropagation(); lbShow(lbI-1, -1); }; $("#lb .n").onclick = e => { e.stopPropagation(); lbShow(lbI+1, 1); };
 $("#lb img").onclick = e => { e.stopPropagation(); const im = e.target, l = $("#lb"), fx = e.offsetX / im.clientWidth, fy = e.offsetY / im.clientHeight, wasFit = im.classList.contains("fit"); im.classList.toggle("fit"); if(wasFit){ l.scrollLeft = fx * l.scrollWidth - l.clientWidth/2; l.scrollTop = fy * l.scrollHeight - l.clientHeight/2; } };
 $("#lb").onclick = e => { if(e.target.id === "lb") $("#lb").classList.remove("on"); };
-document.addEventListener("keydown", e => { if(!$("#lb").classList.contains("on")) return; if(e.key==="Escape") $("#lb").classList.remove("on"); if(e.key==="ArrowLeft") lbShow(lbI-1); if(e.key==="ArrowRight") lbShow(lbI+1); });
+document.addEventListener("keydown", e => { if(!$("#lb").classList.contains("on")) return; if(e.key==="Escape") $("#lb").classList.remove("on"); if(e.key==="ArrowLeft") lbShow(lbI-1, -1); if(e.key==="ArrowRight") lbShow(lbI+1, 1); });
 /* =====================================================================
    19. SWIPE LEFT / RIGHT IN THE IMAGE VIEWER (touch screens, when the image is fitted)
    ===================================================================== */
-let tx = 0, ty = 0;
-$("#lb").addEventListener("touchstart", e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive:true});
+let tx = 0, ty = 0, dragging = false;
+const swipeOK = () => $("#lb img").classList.contains("fit") && lbList.length > 1;
+function springBack(){
+  const im = $("#lb img"); dragging = false;
+  im.style.transition = "transform .22s cubic-bezier(.2,.7,.2,1), opacity .22s";
+  im.style.transform = ""; im.style.opacity = "";
+  setTimeout(() => { im.style.transition = ""; }, 240);
+}
+$("#lb").addEventListener("touchstart", e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; dragging = false; }, {passive:true});
+$("#lb").addEventListener("touchmove", e => {
+  if(e.touches.length !== 1 || !swipeOK()) return;
+  const dx = e.touches[0].clientX - tx, dy = e.touches[0].clientY - ty;
+  if(Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.5){
+    const im = $("#lb img"); dragging = true;
+    im.style.transition = "none";
+    im.style.transform = `translateX(${dx * 0.45}px)`;                         // follows the finger, with a little resistance
+    im.style.opacity = String(1 - Math.min(Math.abs(dx) / 500, 0.4));
+  }
+}, {passive:true});
 $("#lb").addEventListener("touchend", e => {
   const t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
-  if($("#lb img").classList.contains("fit") && lbList.length > 1 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) lbShow(lbI + (dx < 0 ? 1 : -1));
+  if(swipeOK() && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5){ dragging = false; lbShow(lbI + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); }
+  else if(dragging) springBack();
 }, {passive:true});
+$("#lb").addEventListener("touchcancel", () => { if(dragging) springBack(); }, {passive:true});
 
 /* =====================================================================
    20. "OPEN IN CHROME OR SAFARI" NOTICE for in-app viewers (WhatsApp, Facebook, Instagram, Android WebView, iOS web views)
@@ -460,7 +635,25 @@ $("#lb").addEventListener("touchend", e => {
 const topBtn = $("#top");
 addEventListener("scroll", () => topBtn.classList.toggle("on", scrollY > 500), {passive:true});
 topBtn.onclick = () => scrollTo({top:0, behavior:"smooth"});
-go("landing");
+route();
+/* Page loader: waits for the first photo on screen and the fonts, shows for at least 0.6 s so it never just flickers,
+   and always gives up after 8 s so a slow connection can't trap anyone behind it. */
+(function(){
+  const pl = $("#pageload"), t0 = performance.now(), MIN = 600, MAX = 8000;
+  let finished = false;
+  function end(){
+    if(finished) return; finished = true;
+    setTimeout(() => {
+      pl.classList.add("out"); document.documentElement.classList.remove("is-loading");
+      setTimeout(() => pl.remove(), 700);
+    }, Math.max(0, MIN - (performance.now() - t0)));
+  }
+  const im = document.querySelector("#app img:not([loading])");          // hero on the landing page, first photo on a product page
+  const photo = (!im || im.complete) ? Promise.resolve() : new Promise(r => { im.addEventListener("load", r, {once:true}); im.addEventListener("error", r, {once:true}); });
+  const fonts = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+  Promise.all([photo, fonts]).then(end, end);
+  setTimeout(end, MAX);
+})();
 </script>
 </body>
 </html>
