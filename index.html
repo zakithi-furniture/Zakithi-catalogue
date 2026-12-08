@@ -38,7 +38,7 @@ p{margin:0 0 1em;max-width:62ch}
 :focus-visible{outline:2px solid var(--brown);outline-offset:2px}
 .small{font-size:13px;color:#6b635d}
 .ph{display:flex;align-items:center;justify-content:center;background:#EAE8E4;color:#6b635d;font-size:13px;text-align:center;padding:16px;width:100%;height:100%}
-[data-full]{cursor:zoom-in}
+[data-full]{cursor:zoom-in;-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 /* header / banner */
 .ann{background:var(--brown);color:var(--bg);font:500 12px var(--b);letter-spacing:.06em;text-align:center;padding:10px 40px;position:relative}
 .ann .lnk{background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;padding:6px 0}.ann .lnk:hover{text-decoration:underline}
@@ -51,6 +51,14 @@ nav a{font:500 12px var(--h);color:var(--ink);text-decoration:none;cursor:pointe
 nav a:hover{color:var(--brown)}
 /* ===== 4. LANDING ===== */
 .hero{width:100%;max-width:1920px;margin:0 auto;aspect-ratio:16/9;background:#EAE8E4}.hero img{width:100%;height:100%;object-fit:cover;}
+/* HERO IMAGE FOCUS – which part of the hero photo stays in view when the hero is cropped (this happens on phones, where it is tall).
+   --hero-x: 0% = left edge of the photo, 50% = centre, 100% = right edge.   --hero-y: 0% = top, 50% = middle, 100% = bottom.
+   Change the numbers below for each screen size. */
+:root{--hero-x:50%;--hero-y:50%}
+.hero img{object-position:var(--hero-x) var(--hero-y)}
+@media(max-width:900px){:root{--hero-x:50%}}   /* tablets */
+@media(max-width:600px){:root{--hero-x:80%}}   /* phones: shifted right to show more of the furniture */
+@media(max-width:380px){:root{--hero-x:80%}}   /* very small phones */
 /* Hero loading state: soft shimmer + small spinner until the photo arrives, then the photo fades in */
 .hero{position:relative;overflow:hidden}.hero img{transition:opacity .7s ease}
 .hero.loading img{opacity:0}
@@ -70,8 +78,13 @@ nav a:hover{color:var(--brown)}
 /* ===== 5. PRODUCT TEMPLATE ===== */
 .pinfo{padding-top:48px;padding-bottom:32px}.pinfo .code{font-size:13px;color:#6b635d}
 .price{font:400 22px var(--b);margin:8px 0}.dim{font-size:14px;margin:0 0 16px}
-.share{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:16px;margin-top:20px;font-size:13px}
-.share a{color:var(--ink);text-decoration:underline;cursor:pointer}
+/* Enquiry buttons on the product page (WhatsApp + email) */
+.ask{border-top:1px solid var(--line);padding-top:16px;margin-top:20px;font-size:14px}
+.ask>span{display:block;margin-bottom:12px}
+.askbtns{display:flex;flex-wrap:wrap;gap:12px}
+.askbtns a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border:1px solid var(--brown);border-radius:2px;color:var(--brown);font:500 14px var(--b);text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.askbtns a:hover{background:var(--brown);color:var(--bg)}
+.ask svg{width:20px;height:20px;flex:none}
 .gal{display:grid;gap:24px;justify-items:center;max-width:calc(1080px + var(--m)*2)}.gal .im{width:min(100%,1080px)}.gal img{width:100%;height:auto}.gal .ph{min-height:260px}
 .spec{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding-top:var(--sec);padding-bottom:var(--sec)}
 .spec h2{font:300 clamp(24px,1rem + 1.6vw,36px) var(--ac);margin-bottom:24px}
@@ -79,7 +92,6 @@ details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointe
 summary::after{content:"+"}details[open] summary::after{content:"–"}summary::-webkit-details-marker{display:none}
 details .sw{width:min(100%,260px);aspect-ratio:1;margin:16px 0 4px;background:#EAE8E4;overflow:hidden}details .sw img{width:100%;height:100%;object-fit:cover}
 .diag{align-self:start;width:min(100%,560px);aspect-ratio:1;overflow:hidden;margin:0 auto}.diag img,.diag .ph{width:100%;height:100%;object-fit:contain;transform:scale(1.6);transform-origin:51% 50%}.diag .ph{transform:none}
-.share a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;text-decoration:none}.share svg{width:24px;height:24px}
 .cta{text-align:center;padding:0 0 var(--sec)}
 /* ===== 6. QUOTE FORM ===== */
 .psum{display:grid;grid-template-columns:minmax(120px,300px) 1fr;gap:clamp(16px,4vw,48px);align-items:center;border:1px solid var(--line);padding:clamp(12px,2vw,16px);margin:48px 0}
@@ -118,7 +130,7 @@ footer{background:var(--brown);color:var(--bg);padding:48px 0 24px;font-size:13p
 #top.on{opacity:1;visibility:visible}#top svg{width:22px;height:22px;display:block}#top:hover{filter:brightness(1.1)}
 /* lightbox */
 #lb{position:fixed;inset:0;background:rgba(30,22,18,.94);display:none;overflow:auto;z-index:99}#lb.on{display:flex}
-#lb img{max-width:none;max-height:none;margin:auto;flex:none;cursor:zoom-out}#lb img.fit{max-width:100vw;max-height:100vh;width:auto;height:auto;object-fit:contain;cursor:zoom-in}
+#lb img{max-width:none;max-height:none;margin:auto;flex:none;cursor:zoom-out;touch-action:manipulation;-webkit-user-select:none;user-select:none}#lb img.fit{max-width:100vw;max-height:100vh;width:auto;height:auto;object-fit:contain;cursor:zoom-in}
 #lb button{position:fixed;background:rgba(30,22,18,.6);border-radius:50%;border:0;color:#fff;cursor:pointer;width:48px;height:48px;min-width:48px;padding:0;flex:none;display:flex;align-items:center;justify-content:center;z-index:2}#lb button svg{width:22px;height:22px;display:block}
 #lb .x{top:12px;right:28px}#lb .p{left:12px;top:calc(50% - 24px)}#lb .n{right:28px;top:calc(50% - 24px)}
 /* ===== 8. RESPONSIVE ===== */
@@ -143,6 +155,24 @@ html.is-loading{overflow:hidden}
 #pageload i::after{content:"";position:absolute;top:0;bottom:0;left:0;width:42%;background:var(--brown);animation:plbar 1.25s cubic-bezier(.45,0,.55,1) infinite}
 @keyframes plbar{0%{transform:translateX(-100%)}100%{transform:translateX(240%)}}
 @keyframes plfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* Information pages: Privacy Policy, General Notice, Terms & Conditions */
+.doc{padding-top:48px;padding-bottom:clamp(56px,8vw,112px)}
+.docnav{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:10px 28px;margin-bottom:40px;border-bottom:1px solid var(--line);font-size:13px}
+.docnav a{color:var(--ink);text-decoration:none;padding:0 0 10px;margin-bottom:-1px;border-bottom:2px solid transparent;cursor:pointer}
+.docnav a:hover{color:var(--brown)}.docnav a[aria-current]{color:var(--brown);border-bottom-color:var(--brown)}
+.doc h1{margin-bottom:6px}
+.doc .lede{font-family:var(--ac);font-style:italic;font-size:clamp(18px,1rem + .5vw,21px);line-height:1.5;margin:22px 0 0;max-width:56ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:36px 0 8px;max-width:900px}
+.fact{background:var(--bg);padding:20px}
+.fact b{display:block;font:400 12px var(--h);letter-spacing:.04em;margin-bottom:8px}
+.fact span{display:block;font-size:15px;line-height:1.5}
+.doc section{border-top:1px solid var(--line);margin-top:32px;padding-top:28px}
+.doc h2{font-size:clamp(18px,.95rem + .7vw,22px);margin-bottom:14px}
+.doc ul{margin:0 0 1em;padding-left:1.25em;max-width:62ch}
+.doc li{margin-bottom:.5em}.doc li::marker{color:var(--brown)}
+.doc p a,.doc li a,.fact a{color:var(--brown);text-decoration:underline;text-underline-offset:2px}
+.doc .ask{margin-top:48px}
+.fb .l a{color:inherit;text-decoration:none;cursor:pointer}.fb .l a:hover{text-decoration:underline}
 </style>
 <noscript><style>#pageload{display:none}html.is-loading{overflow:auto}</style></noscript>
 </head>
@@ -162,8 +192,9 @@ const CONFIG = {
   // Paste the Google Apps Script Web App URL (ends in /exec). Until then, submissions will show an error – never a fake success.
   ENDPOINT: "https://script.google.com/macros/s/AKfycbwl8ll1iQ25J_2T0lvkNee8u7TDKxArWCqoDFyhJVNGyoelvrl-FGFD5RNbiWuPkX2c/exec",
   PHONE: "+27 79 058 8028", EMAIL: "design@overarch.co.za",
-  // The public address of this site (used for the WhatsApp / email share links while you are testing on your own computer).
-  // Once the site is live anywhere else, share links use the address it is actually running on. Update this if your address changes.
+  // The "WhatsApp us" button on each product page uses the PHONE number above.
+  // The public address of this site (used for the product link inside the WhatsApp enquiry while you are testing on your own computer).
+  // Once the site is live anywhere else, the link uses the address it is actually running on. Update this if your address changes.
   SITE_URL: "https://zakithi-furniture.github.io/Zakithi-catalogue/",
   // Footer social links. "#/" = the home page (placeholder). When you have a real page, replace it with the full address,
   // e.g. "https://www.instagram.com/yourpage". To add one: add a line here and a matching SVG in ICONS (section 10).
@@ -241,7 +272,7 @@ const ICONS = {
   instagram: `<svg viewBox="0 0 24 24" fill="none"><path d="M7.465 1.066C8.638 1.012 9.012 1 12 1C14.988 1 15.362 1.013 16.534 1.066C17.706 1.119 18.506 1.306 19.206 1.577C19.939 1.854 20.604 2.287 21.154 2.847C21.714 3.396 22.146 4.06 22.422 4.794C22.694 5.494 22.88 6.294 22.934 7.464C22.988 8.639 23 9.013 23 12C23 14.987 22.987 15.362 22.934 16.535C22.881 17.705 22.694 18.505 22.422 19.205C22.1459 19.939 21.7132 20.6041 21.154 21.154C20.604 21.714 19.939 22.146 19.206 22.422C18.506 22.694 17.706 22.88 16.536 22.934C15.362 22.988 14.988 23 12 23C9.012 23 8.638 22.987 7.465 22.934C6.295 22.881 5.495 22.694 4.795 22.422C4.06096 22.1459 3.39588 21.7132 2.846 21.154C2.28658 20.6045 1.85354 19.9398 1.577 19.206C1.306 18.506 1.12 17.706 1.066 16.536C1.012 15.361 1 14.987 1 12C1 9.013 1.013 8.638 1.066 7.466C1.119 6.294 1.306 5.494 1.577 4.794C1.85384 4.06014 2.28722 3.3954 2.847 2.846C3.3962 2.2867 4.06059 1.85367 4.794 1.577C5.494 1.306 6.295 1.12 7.465 1.066ZM16.444 3.046C15.284 2.993 14.936 2.982 11.999 2.982C9.062 2.982 8.714 2.993 7.554 3.046C6.481 3.095 5.899 3.274 5.511 3.425C4.998 3.625 4.631 3.862 4.246 4.247C3.88073 4.60179 3.59981 5.0341 3.424 5.512C3.273 5.9 3.094 6.482 3.045 7.555C2.992 8.715 2.981 9.063 2.981 12C2.981 14.937 2.992 15.285 3.045 16.445C3.094 17.518 3.273 18.1 3.424 18.488C3.6 18.965 3.881 19.398 4.246 19.753C4.601 20.118 5.034 20.399 5.511 20.575C5.899 20.726 6.481 20.905 7.554 20.954C8.714 21.007 9.061 21.018 11.999 21.018C14.937 21.018 15.284 21.007 16.444 20.954C17.517 20.905 18.099 20.726 18.487 20.575C19 20.375 19.367 20.138 19.752 19.753C20.117 19.398 20.398 18.965 20.574 18.488C20.725 18.1 20.904 17.518 20.953 16.445C21.006 15.285 21.017 14.937 21.017 12C21.017 9.063 21.006 8.715 20.953 7.555C20.904 6.482 20.725 5.9 20.574 5.512C20.374 4.999 20.137 4.632 19.752 4.247C19.3972 3.88173 18.9649 3.60081 18.487 3.425C18.099 3.274 17.517 3.095 16.444 3.046ZM10.594 15.391C11.3787 15.7176 12.2524 15.7617 13.0659 15.5157C13.8795 15.2697 14.5824 14.7489 15.0546 14.0422C15.5268 13.3356 15.7391 12.4869 15.655 11.6411C15.571 10.7953 15.196 10.005 14.594 9.405C14.2102 9.02148 13.7462 8.72781 13.2353 8.54515C12.7245 8.36248 12.1794 8.29536 11.6395 8.34862C11.0996 8.40187 10.5782 8.57418 10.1128 8.85313C9.64746 9.13208 9.24974 9.51074 8.9483 9.96185C8.64686 10.413 8.44919 10.9253 8.36952 11.462C8.28984 11.9986 8.33015 12.5463 8.48754 13.0655C8.64493 13.5847 8.91548 14.0626 9.27972 14.4647C9.64396 14.8668 10.0928 15.1832 10.594 15.391ZM8.002 8.002C8.52702 7.47697 9.15032 7.0605 9.8363 6.77636C10.5223 6.49222 11.2575 6.34597 12 6.34597C12.7425 6.34597 13.4777 6.49222 14.1637 6.77636C14.8497 7.0605 15.473 7.47697 15.998 8.002C16.523 8.52702 16.9395 9.15032 17.2236 9.8363C17.5078 10.5223 17.654 11.2575 17.654 12C17.654 12.7425 17.5078 13.4777 17.2236 14.1637C16.9395 14.8497 16.523 15.473 15.998 15.998C14.9377 17.0583 13.4995 17.654 12 17.654C10.5005 17.654 9.06234 17.0583 8.002 15.998C6.94166 14.9377 6.34597 13.4995 6.34597 12C6.34597 10.5005 6.94166 9.06234 8.002 8.002ZM18.908 7.188C19.0381 7.06527 19.1423 6.91768 19.2143 6.75397C19.2863 6.59027 19.3248 6.41377 19.3274 6.23493C19.33 6.05609 19.2967 5.87855 19.2295 5.71281C19.1622 5.54707 19.0624 5.39651 18.936 5.27004C18.8095 5.14357 18.6589 5.04376 18.4932 4.97652C18.3275 4.90928 18.1499 4.87598 17.9711 4.87858C17.7922 4.88119 17.6157 4.91965 17.452 4.9917C17.2883 5.06374 17.1407 5.1679 17.018 5.298C16.7793 5.55103 16.6486 5.88712 16.6537 6.23493C16.6588 6.58274 16.7992 6.91488 17.0452 7.16084C17.2911 7.40681 17.6233 7.54723 17.9711 7.5523C18.3189 7.55737 18.655 7.42669 18.908 7.188Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>`,
   facebook: `<svg viewBox="0 0 13 27" fill="none"><path d="M3.31831 27V14.3308H0V9.7693H3.31831V5.87318C3.31831 2.81156 5.27844 0 9.79501 0C11.6237 0 12.9759 0.176985 12.9759 0.176985L12.8694 4.43667C12.8694 4.43667 11.4903 4.42311 9.98543 4.42311C8.35669 4.42311 8.09574 5.18087 8.09574 6.43856V9.7693H12.9988L12.7855 14.3308H8.09574V27H3.31831Z" fill="currentColor"/></svg>`,
   whatsapp: `<svg viewBox="0 0 24 24" fill="none"><path d="M17.415 14.382C17.117 14.233 15.656 13.515 15.384 13.415C15.112 13.315 14.914 13.267 14.715 13.565C14.517 13.862 13.948 14.531 13.775 14.729C13.601 14.928 13.428 14.952 13.131 14.804C12.834 14.654 11.876 14.341 10.741 13.329C9.858 12.541 9.261 11.568 9.088 11.27C8.915 10.973 9.069 10.812 9.218 10.664C9.352 10.531 9.515 10.317 9.664 10.144C9.813 9.97103 9.862 9.84603 9.961 9.64703C10.061 9.44903 10.011 9.27603 9.936 9.12703C9.862 8.97803 9.268 7.51503 9.02 6.92003C8.779 6.34103 8.534 6.42003 8.352 6.41003C8.178 6.40203 7.98 6.40003 7.782 6.40003C7.584 6.40003 7.262 6.47403 6.99 6.77203C6.717 7.06903 5.95 7.78803 5.95 9.25103C5.95 10.713 7.014 12.126 7.163 12.325C7.312 12.524 9.258 15.525 12.239 16.812C12.949 17.118 13.502 17.301 13.933 17.437C14.645 17.664 15.293 17.632 15.805 17.555C16.375 17.47 17.563 16.836 17.811 16.142C18.059 15.448 18.058 14.853 17.984 14.729C17.91 14.605 17.712 14.531 17.414 14.382M11.992 21.785H11.988C10.2174 21.7854 8.47937 21.3094 6.956 20.407L6.596 20.193L2.854 21.175L3.853 17.527L3.618 17.153C2.62809 15.5774 2.10424 13.7538 2.107 11.893C2.109 6.44303 6.543 2.00903 11.996 2.00903C13.2948 2.00509 14.5814 2.25934 15.781 2.75702C16.9807 3.2547 18.0694 3.98587 18.984 4.90803C19.9045 5.82433 20.6341 6.91412 21.1305 8.11431C21.6269 9.3145 21.8803 10.6012 21.876 11.9C21.874 17.35 17.44 21.785 11.992 21.785ZM20.404 3.48803C19.3021 2.3793 17.9913 1.50013 16.5474 0.901413C15.1035 0.302696 13.5551 -0.0036753 11.992 3.32698e-05C5.438 3.32698e-05 0.102 5.33503 0.1 11.892C0.096774 13.9788 0.644198 16.0295 1.687 17.837L0 24L6.304 22.346C8.04817 23.2954 10.0022 23.7932 11.988 23.794H11.993C18.547 23.794 23.883 18.459 23.885 11.901C23.8899 10.3383 23.5848 8.79011 22.9875 7.34603C22.3902 5.90196 21.5124 4.59067 20.405 3.48803" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>`,
-  email: `<svg viewBox="0 0 30 30" fill="none"><path d="M26.25 5.625H3.75C3.25272 5.625 2.77581 5.82254 2.42417 6.17417C2.07254 6.52581 1.875 7.00272 1.875 7.5V22.5C1.875 22.9973 2.07254 23.4742 2.42417 23.8258C2.77581 24.1775 3.25272 24.375 3.75 24.375H26.25C26.7473 24.375 27.2242 24.1775 27.5758 23.8258C27.9275 23.4742 28.125 22.9973 28.125 22.5V7.5C28.125 7.00272 27.9275 6.52581 27.5758 6.17417C27.2242 5.82254 26.7473 5.625 26.25 5.625ZM24.1875 7.5L15 13.8562L5.8125 7.5H24.1875ZM3.75 22.5V8.35312L14.4656 15.7687C14.6226 15.8776 14.809 15.936 15 15.936C15.191 15.936 15.3774 15.8776 15.5344 15.7687L26.25 8.35312V22.5H3.75Z" fill="currentColor"/></svg>`
+  email: `<svg viewBox="1.875 5.625 26.25 18.75" fill="none"><path d="M26.25 5.625H3.75C3.25272 5.625 2.77581 5.82254 2.42417 6.17417C2.07254 6.52581 1.875 7.00272 1.875 7.5V22.5C1.875 22.9973 2.07254 23.4742 2.42417 23.8258C2.77581 24.1775 3.25272 24.375 3.75 24.375H26.25C26.7473 24.375 27.2242 24.1775 27.5758 23.8258C27.9275 23.4742 28.125 22.9973 28.125 22.5V7.5C28.125 7.00272 27.9275 6.52581 27.5758 6.17417C27.2242 5.82254 26.7473 5.625 26.25 5.625ZM24.1875 7.5L15 13.8562L5.8125 7.5H24.1875ZM3.75 22.5V8.35312L14.4656 15.7687C14.6226 15.8776 14.809 15.936 15 15.936C15.191 15.936 15.3774 15.8776 15.5344 15.7687L26.25 8.35312V22.5H3.75Z" fill="currentColor"/></svg>`
 };
 /* =====================================================================
    PRODUCT TEMPLATE – COPY ME TO ADD A NEW PRODUCT
@@ -301,6 +332,146 @@ const PRODUCTS = [
 ];
 
 /* =====================================================================
+   10b. SITE PAGES  (Privacy Policy, General Notice, Terms & Conditions)  – edit the words here any time
+   ---------------------------------------------------------------------
+   Each page is one block below. Change the text between the quote marks, save, upload – that's it.
+     title / updated   the page heading and the "Last updated" date (change the date whenever you edit the page)
+     intro             the short opening line under the heading
+     facts             (optional) the "at a glance" boxes at the top – delete the whole line to remove them
+     sections          each section has a heading (h) and a body. In a body:
+                         "Some text"             = a paragraph
+                         ["one", "two", "three"] = a bullet list
+   Writing tips (work inside any text):
+        **bold**                      makes bold text
+        [link text](https://...)      makes a link (also works with mailto:, tel: or #/page/terms)
+        {phone}  {email}              fill in your phone number / email from CONFIG, so you only ever change them in one place
+   To add a section: copy a { h:"...", body:[ ... ] }, line (mind the comma after it).
+   To add a whole new page: copy a page block, give it a new unique "slug" (e.g. "care"), and it is reachable at #/page/care.
+   The links in the footer are built from this list, in this order.
+   ===================================================================== */
+const PAGES = [
+  { slug:"privacy", title:"Privacy Policy", updated:"8 December 2026",
+    intro:"We respect your privacy. This page explains what personal information Zakithi collects through this website, why we collect it and how we look after it, in line with South Africa’s Protection of Personal Information Act (POPIA).",
+    sections:[
+      { h:"Who we are", body:[
+        "Zakithi designs and makes considered contemporary furniture. We are the “responsible party” for the personal information you share with us through this website.",
+        "You can contact us on {phone} or at {email}." ] },
+      { h:"What we collect", body:[
+        "When you request a quote, we collect the details you type into the form:",
+        [ "Your name or organisation, and the buyer’s last name",
+          "Whether you are buying for a home, a business or something else",
+          "Your email address and/or WhatsApp number",
+          "Your delivery address",
+          "The product, options and quantity you are interested in, and any notes you add" ],
+        "If you message us on WhatsApp or by email, we also receive your number or email address and whatever you choose to tell us." ] },
+      { h:"Why we use it", body:[
+        "We use your information only to:",
+        [ "Reply to your enquiry and prepare your quote",
+          "Make, deliver and look after your order",
+          "Keep the records we need for accounting and the law",
+          "Keep in touch with you about your order" ],
+        "We do not sell your personal information, and we will not send you marketing unless you have asked us to." ] },
+      { h:"Who we share it with", body:[
+        "We share information only where it is needed to do the work, and only with services we trust:",
+        [ "**Google** – your quote request arrives in a Google Sheet that we use to manage enquiries",
+          "**WhatsApp (Meta)** and your email provider – when you message us through them",
+          "**Delivery partners** – your name, address and phone number, so that your order can reach you",
+          "**Hosting and image services** – this website is hosted on GitHub Pages and its images are delivered by Cloudinary. Like most websites, they may process technical information such as your IP address in order to show you the page" ],
+        "Some of these services store information on servers outside South Africa. We use providers that protect information to a reasonable standard." ] },
+      { h:"Cookies and tracking", body:[
+        "This website does not set cookies of its own, and we do not use advertising or tracking tools on it." ] },
+      { h:"How long we keep it", body:[
+        "We keep your information for as long as we need it for the reasons above, and for as long as the law requires us to keep business and financial records. After that, we delete it or make it anonymous." ] },
+      { h:"How we protect it", body:[
+        "We take reasonable steps to keep your information safe, including limiting who can see it. No method of sending information over the internet is completely secure, so please do not share sensitive details, such as banking passwords, through the form." ] },
+      { h:"Your rights", body:[
+        "Under POPIA you may ask us to:",
+        [ "Tell you what personal information we hold about you",
+          "Correct information that is wrong or out of date",
+          "Delete your information, where we no longer need it",
+          "Stop using your information, or withdraw your consent, at any time" ],
+        "To do any of this, contact us on {phone} or at {email}. If you are not happy with how we have handled your information, you can complain to the Information Regulator at [inforegulator.org.za](https://inforegulator.org.za)." ] },
+      { h:"Children", body:[
+        "This website is meant for adults. We do not knowingly collect personal information from anyone under 18." ] },
+      { h:"Changes to this policy", body:[
+        "We may update this policy from time to time. The date at the top of the page shows when it was last changed." ] }
+    ] },
+
+  { slug:"notice", title:"General Notice", updated:"8 December 2026",
+    intro:"Everything we make is made to order. Here is what to expect when you order, from your first quote to the day your piece arrives.",
+    facts:[
+      { k:"Delivery",  v:"Durban and surrounding KwaZulu-Natal. Other areas on request." },
+      { k:"Lead time", v:"Typically 4–6 weeks from your deposit." },
+      { k:"Deposit",   v:"50% to confirm your order." },
+      { k:"Payment",   v:"Balance before delivery, by EFT." }
+    ],
+    sections:[
+      { h:"Delivery areas", body:[
+        "We deliver within Durban and the surrounding areas of KwaZulu-Natal.",
+        "Beyond that area, we can usually arrange courier or freight delivery. Tell us where you are when you ask for a quote, and we will confirm what is possible and what it will cost.",
+        "Delivery costs depend on your address and the size of your order. Your quote confirms the delivery cost before you pay anything.",
+        "Please make sure someone is there to receive and check your order, and tell us about anything that could make delivery difficult, such as stairs, lifts or limited parking." ] },
+      { h:"Lead time", body:[
+        "Every piece is made to order, so it takes time to build.",
+        "Our lead time is typically 4–6 weeks from the day we receive your deposit and have confirmed all the details of your order. Your quote gives you an estimated date.",
+        "Custom sizes or finishes, and larger orders, may take longer. If anything changes, we will tell you as soon as we can." ] },
+      { h:"Quotes", body:[
+        "Asking for a quote is free and does not oblige you to buy.",
+        "Prices on this website are in South African rand. Your quote confirms the final price, the delivery cost and the estimated lead time for your order." ] },
+      { h:"Deposit and payment terms", body:[
+        [ "A deposit of 50% confirms your order and starts production.",
+          "The balance is due before delivery.",
+          "We accept payment by EFT. Our banking details come with your quote or invoice.",
+          "Please use your quote or invoice number as your payment reference, so we can match your payment quickly.",
+          "Your order is confirmed once your deposit has reflected in our account." ] ] },
+      { h:"About our images", body:[
+        "The product images on this website are 3D renders of our designs. We share photographs of finished pieces on our Instagram and Facebook pages as we complete them.",
+        "Wood grain and colour vary naturally from piece to piece, and colours can look different on different screens." ] },
+      { h:"More information", body:[
+        "Please also read our [Terms & Conditions](#/page/terms) and [Privacy Policy](#/page/privacy). If you have a question, call or WhatsApp us on {phone}, or email {email}. We are happy to help." ] }
+    ] },
+
+  { slug:"terms", title:"Terms & Conditions", updated:"8 December 2026",
+    intro:"These terms apply when you request a quote from, or buy from, Zakithi. Please read them together with our [General Notice](#/page/notice), which explains delivery, lead times, deposits and payment.",
+    sections:[
+      { h:"Quotes and orders", body:[
+        "A quote request is not an order. Your order is confirmed when you accept our quote and we receive your deposit.",
+        "Our quote shows the price, the delivery cost and the estimated lead time. Prices on the website may change, but the price on a quote you have accepted will not." ] },
+      { h:"Prices and payment", body:[
+        "All prices are in South African rand. The deposit, the balance and how to pay are explained in our [General Notice](#/page/notice).",
+        "Your order remains our property until it has been paid for in full." ] },
+      { h:"Made to order", body:[
+        "Each piece is made to your order, using the size, finish and options you choose. Please check these carefully before you pay your deposit.",
+        "Once we have started making your piece, we may not be able to change it, or the change may cost extra." ] },
+      { h:"Cancelling an order", body:[
+        "If you want to cancel, please tell us as soon as possible.",
+        "If we have not yet started making your order, we will refund your deposit, less any costs we have already had for your order, such as materials we have ordered.",
+        "Because every piece is made to order, we may not be able to cancel or refund once we have started making it.",
+        "These terms do not take away any rights you have under the Consumer Protection Act." ] },
+      { h:"Delivery and checking your order", body:[
+        "Delivery areas, costs and timing are explained in our [General Notice](#/page/notice). Dates we give are estimates, and we will tell you if one changes.",
+        "Please check your order when it arrives. If anything is damaged or wrong, tell us as soon as you can, ideally within 3 days, and send us photographs.",
+        "Responsibility for your order passes to you when it is delivered." ] },
+      { h:"Faults and guarantees", body:[
+        "Your order comes with the guarantees that the Consumer Protection Act gives you, including that it should be free of defects and fit for its purpose.",
+        "If you think there is a fault, contact us. We will look into it and repair, replace or refund as the law requires.",
+        "This does not cover damage caused by accidents, misuse, moisture, changes made to the piece, or normal wear and tear." ] },
+      { h:"Product images and natural variation", body:[
+        "Our images are 3D renders. Real pieces may differ slightly: wood grain and colour vary naturally, and colours can look different on different screens." ] },
+      { h:"Our designs", body:[
+        "The designs, images and text on this website belong to Zakithi. Please do not copy or reuse them without our written permission." ] },
+      { h:"Our responsibility", body:[
+        "We take care in how we design, make and deliver your order. To the extent the law allows, we are not responsible for indirect or consequential loss, such as lost income or extra costs that follow from a late or faulty order. Nothing in these terms limits any responsibility that cannot be limited by law." ] },
+      { h:"Your information", body:[
+        "We handle your personal information as set out in our [Privacy Policy](#/page/privacy)." ] },
+      { h:"Law and changes", body:[
+        "These terms are governed by the laws of the Republic of South Africa. We may update them from time to time. The terms that apply to your order are the ones in force when you accepted your quote." ] },
+      { h:"Contact", body:[
+        "Questions about these terms? Call or WhatsApp us on {phone}, or email {email}." ] }
+    ] }
+];
+
+/* =====================================================================
    11. HELPERS + NAVIGATION
    ===================================================================== */
 const $ = (s, r=document) => r.querySelector(s);
@@ -322,32 +493,33 @@ ${body}
 <footer><div class="wrap"><div class="fc"><div><h3>Collection</h3>${PRODUCTS.map(p=>`<div><a style="color:inherit;cursor:pointer" onclick="go('product','${p.id}')">${esc(p.name)}</a></div>`).join("")}</div>
 <div><h3>Commercial</h3><div>Restaurants</div><div>Offices</div></div></div>
 <div class="fg"><b>Get in touch</b>${esc(CONFIG.PHONE)}<br>${esc(CONFIG.EMAIL)}<div class="soc">${socialLinks()}</div></div>
-<div class="fb"><div><b>Zakithi</b><span class="t">Furniture that Belongs</span></div><div class="l"><span>Privacy Policy</span><span>General Notice</span><span>Terms &amp; Conditions</span></div></div>
+<div class="fb"><div><b>Zakithi</b><span class="t">Furniture that Belongs</span></div><div class="l">${PAGES.map(x=>`<a href="${hashFor("page",x.slug)}" onclick="go('page','${x.slug}');return false">${esc(x.title)}</a>`).join("")}</div></div>
 <div class="cr">Website designed by Overarch</div></div></footer>`;
 
 let current = {product: PRODUCTS[0].id}, annHidden = false, draft = null;
 /* =====================================================================
    ROUTING – every page has its own link, so the Back button, refresh and sharing all work.
      #/                 landing page            #/collection        landing page, scrolled to the collection
-     #/product/<id>     a product page          #/quote/<id>        the quote form for that product
+     #/product/<id>     a product page          #/quote/<id>        the quote form for that product      #/page/<slug>   Privacy Policy / General Notice / Terms
    <id> is the product's "id" in PRODUCTS. The confirmation page has no link of its own.
    ===================================================================== */
 const SITE = "Zakithi";
 let routeFresh = false, curHash = "#/", scrollMem = {};
 if("scrollRestoration" in history) history.scrollRestoration = "manual";
-const hashFor = (view, arg) => view === "product" ? "#/product/" + arg : view === "quote" ? "#/quote/" + arg : arg ? "#/" + arg : "#/";
+const hashFor = (view, arg) => view === "product" ? "#/product/" + arg : view === "quote" ? "#/quote/" + arg : view === "page" ? "#/page/" + arg : arg ? "#/" + arg : "#/";
 const normHash = h => (!h || h === "#" || h === "#/") ? "#/" : h;
 
 /* Draws a page. Use go() to move between pages (it keeps the address bar in step). */
 function show(view, arg, fresh){
   if(view === "product" && arg) current.product = arg;
   if(view === "quote" && arg) current.product = arg;
-  const fn = {landing:renderLanding, product:renderProduct, quote:renderQuote, sent:renderSent}[view];
+  const fn = {landing:renderLanding, product:renderProduct, quote:renderQuote, sent:renderSent, page:renderPage}[view];
   $("#app").innerHTML = layout(fn(arg), view === "landing");
   const name = byId(current.product).name;
   document.title = view === "product" ? name + " \u2013 " + SITE
                  : view === "quote"   ? "Request a quote: " + name + " \u2013 " + SITE
                  : view === "sent"    ? "Thank you \u2013 " + SITE
+                 : view === "page"    ? (PAGES.find(x => x.slug === arg) || PAGES[0]).title + " \u2013 " + SITE
                  : SITE + " \u2013 Furniture that Belongs";
   const hero = $(".hero.loading");                                  // hero photo: show the loader until it arrives
   if(hero){
@@ -371,10 +543,10 @@ function go(view, arg, replace){
 }
 function route(){
   const prev = curHash; scrollMem[prev] = window.scrollY;
-  const h = normHash(location.hash), m = h.match(/^#\/(product|quote)\/([^\/]+)$/);
+  const h = normHash(location.hash), m = h.match(/^#\/(product|quote|page)\/([^\/]+)$/);
   curHash = h;
   const fresh = routeFresh; routeFresh = false;
-  if(m && PRODUCTS.some(p => p.id === decodeURIComponent(m[2]))) return show(m[1], decodeURIComponent(m[2]), fresh);
+  if(m && (m[1] === "page" ? PAGES : PRODUCTS).some(p => (p.slug || p.id) === decodeURIComponent(m[2]))) return show(m[1], decodeURIComponent(m[2]), fresh);
   if(h === "#/collection") return show("landing", "collection", fresh);
   if(h !== "#/") { history.replaceState(null, "", location.pathname + location.search + "#/"); curHash = "#/"; }   // unknown address: tidy up and show the landing page
   show("landing", null, fresh);
@@ -402,7 +574,7 @@ function renderProduct(){
   return `<main><div class="wrap pinfo"><h1>${esc(p.name)}</h1><div class="price">${money(p.price)}</div><div class="small">${esc(p.code)}</div>
 <p class="dim" style="margin-top:8px">${dimTxt(p.dims)} <span class="small">(W × D × H)</span></p>
 ${p.intro?`<p><em style="font-family:var(--ac)">${esc(p.intro)}</em></p>`:""}${p.description.map(t=>`<p>${esc(t)}</p>`).join("")}
-<div class="share">Share ${shareLinks()}</div></div>
+<div class="ask"><span>Questions about this piece?</span>${enquiryLinks()}</div></div>
 <div class="wrap gal">${shots.map((s,i)=>`<div class="im">${img(s.src,s.alt,true,i>0)}</div>`).join("")}</div>
 <div class="wrap spec"><div><h2>Specification</h2>
 ${p.specs.map((s,i)=>`<details ${i===0?"open":""}><summary>${esc(s.title)}</summary><p style="margin-top:12px">${esc(s.text)}</p>${s.swatch?`<div class="sw">${img(s.swatch,s.title+" swatch",false)}</div>`:""}</details>`).join("")}
@@ -421,14 +593,16 @@ function relatedHtml(p){
 <div class="cards">${others.map(x=>`<div class="rel-item"><button class="card" onclick="go('product','${x.id}')"><div class="im">${img(x.images.main.src,x.images.main.alt,false)}</div><b>${esc(x.name)}</b><span>${dimTxt(x.dims)}</span></button>
 <button class="rel-quote" onclick="go('quote','${x.id}')">Get a quote</button></div>`).join("")}</div></div></section>`;
 }
-function shareLinks(){
-  const p = byId(current.product), q = encodeURIComponent("Zakithi \u2013 " + p.name + " (" + p.code + "). Furniture that Belongs.");
-  // A link like 127.0.0.1 only exists on your own computer, so while testing locally we share the public address instead.
+/* "WhatsApp us" on a product page: opens a WhatsApp chat with you, with the product and its link already typed in. */
+function enquiryLinks(){
+  const p = byId(current.product), name = p.name + " (" + p.code + ")";
+  // A link like 127.0.0.1 only exists on your own computer, so while testing locally we use the public address instead.
   const local = /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname) || location.protocol === "file:";
   const base = (local && CONFIG.SITE_URL) ? CONFIG.SITE_URL : location.href.split("#")[0];
-  const u = encodeURIComponent(base + hashFor("product", p.id));   // this product's own link
-  return `<a href="https://wa.me/?text=${q}%0A${u}" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" title="Share on WhatsApp">${ICONS.whatsapp}</a>
-<a href="mailto:?subject=${q}&body=${q}%0A%0A${u}" target="_blank" rel="noopener noreferrer" aria-label="Share by email" title="Share by email">${ICONS.email}</a>`;
+  const link = base + hashFor("product", p.id);                                   // this product's own page
+  const ask = "Hi Zakithi, I\u2019m interested in the " + name + ". Could you send me more information?";
+  const wa  = "https://wa.me/" + CONFIG.PHONE.replace(/\D/g, "") + "?text=" + encodeURIComponent(ask + "\n\n" + link);
+  return `<div class="askbtns"><a href="${esc(wa)}" target="_blank" rel="noopener noreferrer" aria-label="Message us on WhatsApp about the ${esc(p.name)}">${ICONS.whatsapp}<span>WhatsApp us</span></a></div>`;
 }
 
 /* =====================================================================
@@ -535,12 +709,39 @@ function showFail(m){ const a = $("#fail"); a.textContent = m; a.classList.add("
 /* =====================================================================
    17. CONFIRMATION PAGE
    ===================================================================== */
+/* Turns the simple text in PAGES into safe HTML: **bold**, [links](...) and the {phone} / {email} tokens. */
+function rich(t){
+  const tel = CONFIG.PHONE.replace(/[^\d+]/g, "");
+  return esc(t)
+    .replace(/\{phone\}/g, `<a href="tel:${tel}">${esc(CONFIG.PHONE)}</a>`)
+    .replace(/\{email\}/g, `<a href="mailto:${esc(CONFIG.EMAIL)}">${esc(CONFIG.EMAIL)}</a>`)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|mailto:[^)\s]+|tel:[^)\s]+|#\/[^)\s]*)\)/g, (m, txt, url) => {
+      const pg = url.match(/^#\/page\/([\w-]+)$/);
+      if(pg) return `<a href="${url}" onclick="go('page','${pg[1]}');return false">${txt}</a>`;
+      if(url === "#/") return `<a href="#/" onclick="go('landing');return false">${txt}</a>`;
+      return /^https?:/.test(url) ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${txt}</a>` : `<a href="${url}">${txt}</a>`;
+    });
+}
+function renderPage(slug){
+  const pg = PAGES.find(x => x.slug === slug) || PAGES[0];
+  const nav = PAGES.map(x => `<a href="${hashFor("page", x.slug)}" onclick="go('page','${x.slug}');return false"${x.slug === pg.slug ? ' aria-current="page"' : ""}>${esc(x.title)}</a>`).join("");
+  const body = b => b.map(item => Array.isArray(item) ? `<ul>${item.map(li => `<li>${rich(li)}</li>`).join("")}</ul>` : `<p>${rich(item)}</p>`).join("");
+  const wa = "https://wa.me/" + CONFIG.PHONE.replace(/\D/g, "") + "?text=" + encodeURIComponent("Hi Zakithi, I have a question about ordering.");
+  return `<main><div class="wrap doc"><nav class="docnav" aria-label="Information pages">${nav}</nav>
+<h1>${esc(pg.title)}</h1><div class="small">Last updated ${esc(pg.updated)}</div>
+${pg.intro ? `<p class="lede">${rich(pg.intro)}</p>` : ""}
+${pg.facts ? `<div class="facts">${pg.facts.map(f => `<div class="fact"><b>${esc(f.k)}</b><span>${rich(f.v)}</span></div>`).join("")}</div>` : ""}
+${pg.sections.map(sec => `<section><h2>${esc(sec.h)}</h2>${body(sec.body)}</section>`).join("")}
+<div class="ask"><span>Questions about any of this?</span><div class="askbtns"><a href="${esc(wa)}" target="_blank" rel="noopener noreferrer" aria-label="Message us on WhatsApp">${ICONS.whatsapp}<span>WhatsApp us</span></a></div></div></div></main>`;
+}
+
 function renderSent(ref){
   return `<main class="sent"><h1>Sent</h1><p>Thank you, our team will be in contact.</p>${ref?`<p class="small">Your reference: <b>${esc(ref)}</b></p>`:""}<button class="btn" onclick="go('landing')">Back to Landing Page</button></main>`;
 }
 
 /* =====================================================================
-   18. FULL-IMAGE VIEWER  (click any photo)
+   18. FULL-IMAGE VIEWER  (click a photo to open it; double-click to zoom)
    ===================================================================== */
 let lbList = [], lbI = 0;
 /* dir: +1 = next, -1 = previous, omitted = just open (no animation). The old photo eases out, the new one eases in. */
@@ -550,7 +751,7 @@ function lbShow(i, dir){
   lbI = (i + n) % n;
   const src = lbList[lbI].dataset.full, alt = lbList[lbI].alt;
   const swap = () => {
-    im.classList.add("fit"); im.title = "Click to view actual pixels / fit to screen";
+    im.classList.add("fit"); im.title = "Double-click to zoom to full size / fit to screen";
     im.style.transition = im.style.transform = im.style.opacity = "";
     im.src = src; im.alt = alt; l.classList.add("on");
     $("#lb .p").style.display = $("#lb .n").style.display = n > 1 ? "" : "none";
@@ -568,10 +769,25 @@ function lbShow(i, dir){
     im.animate([{ opacity: 0, transform: `translateX(${d * SHIFT}px)` }, { opacity: 1, transform: "translateX(0)" }], { duration: 260, easing: "cubic-bezier(.2,.7,.2,1)" });
   });
 }
-document.addEventListener("click", e => { const t = e.target.closest("[data-full]"); if(t && !e.target.closest("#lb")){ lbList = [...document.querySelectorAll("#app [data-full]")]; lbShow(lbList.indexOf(t)); } });
+/* Click a photo to open it in the viewer. Double-click (or double-tap) inside the viewer to zoom to full size, and again to fit the screen. */
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-full]");
+  if(t && !e.target.closest("#lb")){ lbList = [...document.querySelectorAll("#app [data-full]")]; lbShow(lbList.indexOf(t)); lbTap = Date.now(); }
+});
 $("#lb .x").onclick = () => $("#lb").classList.remove("on");
 $("#lb .p").onclick = e => { e.stopPropagation(); lbShow(lbI-1, -1); }; $("#lb .n").onclick = e => { e.stopPropagation(); lbShow(lbI+1, 1); };
-$("#lb img").onclick = e => { e.stopPropagation(); const im = e.target, l = $("#lb"), fx = e.offsetX / im.clientWidth, fy = e.offsetY / im.clientHeight, wasFit = im.classList.contains("fit"); im.classList.toggle("fit"); if(wasFit){ l.scrollLeft = fx * l.scrollWidth - l.clientWidth/2; l.scrollTop = fy * l.scrollHeight - l.clientHeight/2; } };
+let lbTap = 0;                                   // time of the last click/tap that opened or touched the viewer photo
+function lbZoom(e){
+  const im = $("#lb img"), l = $("#lb"), wasFit = im.classList.contains("fit");
+  const fx = im.clientWidth ? e.offsetX / im.clientWidth : .5, fy = im.clientHeight ? e.offsetY / im.clientHeight : .5;
+  im.classList.toggle("fit");
+  if(wasFit){ l.scrollLeft = fx * l.scrollWidth - l.clientWidth / 2; l.scrollTop = fy * l.scrollHeight - l.clientHeight / 2; }   // zoom in where you clicked
+}
+$("#lb img").onclick = e => {
+  e.stopPropagation();
+  const now = Date.now();
+  if(now - lbTap < 400){ lbTap = 0; lbZoom(e); } else lbTap = now;       // two quick clicks = zoom
+};
 $("#lb").onclick = e => { if(e.target.id === "lb") $("#lb").classList.remove("on"); };
 document.addEventListener("keydown", e => { if(!$("#lb").classList.contains("on")) return; if(e.key==="Escape") $("#lb").classList.remove("on"); if(e.key==="ArrowLeft") lbShow(lbI-1, -1); if(e.key==="ArrowRight") lbShow(lbI+1, 1); });
 /* =====================================================================
