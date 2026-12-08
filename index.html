@@ -753,7 +753,8 @@ function lbShow(i, dir){
   const swap = () => {
     im.classList.add("fit"); im.title = "Double-click to zoom to full size / fit to screen";
     im.style.transition = im.style.transform = im.style.opacity = "";
-    im.src = src; im.alt = alt; l.classList.add("on");
+    im.style.width = im.style.height = im.style.maxWidth = im.style.maxHeight = "";
+    im.src = src; im.alt = alt; l.classList.add("on"); lbSize();
     $("#lb .p").style.display = $("#lb .n").style.display = n > 1 ? "" : "none";
   };
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -776,11 +777,23 @@ document.addEventListener("click", e => {
 });
 $("#lb .x").onclick = () => $("#lb").classList.remove("on");
 $("#lb .p").onclick = e => { e.stopPropagation(); lbShow(lbI-1, -1); }; $("#lb .n").onclick = e => { e.stopPropagation(); lbShow(lbI+1, 1); };
+/* TRUE-SIZE CAP. Zoom shows a render at its real pixel size and never larger: one image pixel = one screen pixel.
+   So a 2048 × 2048 render stops at 2048 × 2048 screen pixels, and a 2560 × 1440 render at 2560 × 1440.
+   (On sharper "retina" screens that is fewer CSS pixels, which is what keeps it crisp instead of blurry.)
+   The fitted view is capped the same way, so a small photo is never stretched to fill the screen. */
+function lbSize(){
+  const im = $("#lb img"), k = window.devicePixelRatio || 1;
+  if(!im.naturalWidth){ im.style.width = im.style.height = im.style.maxWidth = im.style.maxHeight = ""; return; }
+  const w = Math.round(im.naturalWidth / k), h = Math.round(im.naturalHeight / k);
+  if(im.classList.contains("fit")){ im.style.width = im.style.height = ""; im.style.maxWidth = `min(100vw, ${w}px)`; im.style.maxHeight = `min(100vh, ${h}px)`; }
+  else { im.style.maxWidth = im.style.maxHeight = ""; im.style.width = w + "px"; im.style.height = h + "px"; }
+}
+$("#lb img").addEventListener("load", lbSize);
 let lbTap = 0;                                   // time of the last click/tap that opened or touched the viewer photo
 function lbZoom(e){
   const im = $("#lb img"), l = $("#lb"), wasFit = im.classList.contains("fit");
   const fx = im.clientWidth ? e.offsetX / im.clientWidth : .5, fy = im.clientHeight ? e.offsetY / im.clientHeight : .5;
-  im.classList.toggle("fit");
+  im.classList.toggle("fit"); lbSize();
   if(wasFit){ l.scrollLeft = fx * l.scrollWidth - l.clientWidth / 2; l.scrollTop = fy * l.scrollHeight - l.clientHeight / 2; }   // zoom in where you clicked
 }
 $("#lb img").onclick = e => {
